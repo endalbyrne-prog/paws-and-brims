@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paws & Brims 🐾 | Wexford's Dog Hat Boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ocean:        #1565C0;
+      --ocean-mid:    #1E88E5;
+      --ocean-light:  #42A5F5;
+      --sand:         #F5E6C8;
+      --sand-dark:    #DCC9A0;
+      --coral:        #FF6B6B;
+      --sunset:       #FF8C42;
+      --sunshine:     #FFD166;
+      --seafoam:      #06D6A0;
+      --text:         #2C2C2C;
+      --text-muted:   #777;
+      --radius:       20px;
+      --shadow:       0 8px 32px rgba(0,0,0,0.12);
+      --ease:         cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--sand); color: var(--text); overflow-x: hidden; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 900;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+      padding: 1rem 2.5rem; display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+    .logo { font-family: 'Pacifico', cursive; font-size: 1.8rem; color: var(--ocean); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; }
+    .logo em { color: var(--coral); font-style: normal; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text); font-weight: 800; font-size: 0.95rem; transition: color .25s; }
+    .nav-links a:hover { color: var(--ocean); }
+    .cart-btn {
+      background: var(--ocean); color: white; border: none; padding: .65rem 1.4rem;
+      border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .95rem;
+      cursor: pointer; display: flex; align-items: center; gap: .5rem;
+      transition: all .25s var(--ease);
+    }
+    .cart-btn:hover { background: var(--ocean-light); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(21,101,192,.3); }
+    .cart-count {
+      background: var(--coral); color: white; border-radius: 50%;
+      width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; font-weight: 900; transition: transform .2s;
+    }
+    .cart-count.pop { animation: pop .3s ease; }
+    @keyframes pop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.4); } }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; height: 100vh; min-height: 620px; overflow: hidden;
+      background: linear-gradient(180deg,
+        #87CEEB 0%, #B5E3F5 38%,
+        #FFE082 58%, #FF8A65 72%,
+        #1565C0 72%, #1E88E5 84%, #42A5F5 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* Sun */
+    .hero-sun {
+      position: absolute; top: 8%; right: 14%;
+      width: 110px; height: 110px;
+      background: radial-gradient(circle at 40% 40%, #FFF176, #FFD600, #FF8F00);
+      border-radius: 50%; box-shadow: 0 0 80px 30px rgba(255,214,0,.45);
+      animation: sun-pulse 4s ease-in-out infinite;
+    }
+    @keyframes sun-pulse { 0%,100%{box-shadow:0 0 80px 30px rgba(255,214,0,.45)} 50%{box-shadow:0 0 110px 45px rgba(255,214,0,.6)} }
+
+    /* Clouds */
+    .cloud { position: absolute; background: white; border-radius: 50px; opacity: .85; }
+    .cloud::before,.cloud::after { content:''; position:absolute; background:white; border-radius:50%; }
+    .c1 { width:130px; height:42px; top:13%; left:-150px; animation: drift 22s linear infinite; }
+    .c1::before { width:65px; height:65px; top:-33px; left:15px; }
+    .c1::after  { width:45px; height:45px; top:-22px; left:60px; }
+    .c2 { width:90px; height:32px; top:22%; left:-120px; animation: drift 16s linear infinite 7s; opacity:.7; }
+    .c2::before { width:45px; height:45px; top:-22px; left:10px; }
+    .c2::after  { width:32px; height:32px; top:-16px; left:38px; }
+    @keyframes drift { to { transform: translateX(calc(100vw + 200px)); } }
+
+    /* Floating beach bits */
+    .floaters { position:absolute; inset:0; pointer-events:none; z-index:6; }
+    .floater { position:absolute; font-size:2rem; animation: bob 5s ease-in-out infinite; }
+    @keyframes bob { 0%,100%{transform:translateY(0) rotate(-5deg)} 50%{transform:translateY(-18px) rotate(5deg)} }
+
+    /* Hero text */
+    .hero-content { position:relative; z-index:10; text-align:center; color:white; padding:2rem; }
+    .hero-badge {
+      display:inline-block; background:var(--coral); color:white;
+      padding:.4rem 1.2rem; border-radius:50px; font-size:.82rem; font-weight:900;
+      text-transform:uppercase; letter-spacing:1.5px; margin-bottom:1.5rem;
+      animation: badge-in .7s var(--ease) both;
+    }
+    @keyframes badge-in { from{opacity:0;transform:scale(.6)} to{opacity:1;transform:scale(1)} }
+    .hero h1 {
+      font-family:'Pacifico',cursive; font-size:clamp(2.8rem,8vw,5.5rem); line-height:1.1;
+      text-shadow:3px 4px 0 rgba(0,0,0,.18); margin-bottom:1rem;
+      animation: slide-up .8s .2s var(--ease) both;
+    }
+    .hero h1 .gold { color:var(--sunshine); }
+    .hero p {
+      font-size:clamp(1rem,2.5vw,1.25rem); font-weight:700; opacity:.92;
+      max-width:580px; margin:0 auto 2rem;
+      animation: slide-up .8s .4s var(--ease) both;
+    }
+    @keyframes slide-up { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    .cta-row { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; animation: slide-up .8s .55s var(--ease) both; }
+    .btn-primary {
+      background:var(--coral); color:white; padding:1rem 2.5rem; border-radius:50px;
+      font-family:'Nunito',sans-serif; font-weight:900; font-size:1.1rem;
+      text-decoration:none; border:none; cursor:pointer;
+      box-shadow:0 5px 20px rgba(255,107,107,.45); transition:all .25s var(--ease);
+    }
+    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(255,107,107,.55); }
+    .btn-ghost {
+      background:rgba(255,255,255,.18); color:white; padding:1rem 2.5rem; border-radius:50px;
+      font-family:'Nunito',sans-serif; font-weight:900; font-size:1.1rem;
+      text-decoration:none; border:2px solid rgba(255,255,255,.5); cursor:pointer;
+      backdrop-filter:blur(8px); transition:all .25s var(--ease);
+    }
+    .btn-ghost:hover { background:rgba(255,255,255,.3); transform:translateY(-3px); }
+
+    /* Waves */
+    .waves { position:absolute; bottom:120px; width:100%; height:110px; z-index:4; }
+    .wave-svg { position:absolute; bottom:0; width:200%; height:100%; }
+    .w1 { animation:wave 9s linear infinite; }
+    .w2 { animation:wave 13s linear infinite reverse; bottom:12px; opacity:.65; }
+    .w3 { animation:wave 7s linear infinite; bottom:22px; opacity:.4; }
+    @keyframes wave { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* Sand strip */
+    .sand-strip { position:absolute; bottom:0; width:100%; height:130px; z-index:5; background:linear-gradient(180deg,#F5E6C8,#DCC9A0); }
+
+    /* ─── SECTION SHELL ─── */
+    .section { padding:5rem 2rem; }
+    .sec-tag {
+      display:inline-block; background:var(--sunshine); color:var(--text);
+      padding:.3rem 1rem; border-radius:50px; font-size:.78rem; font-weight:900;
+      text-transform:uppercase; letter-spacing:1.5px; margin-bottom:.8rem;
+    }
+    .sec-title { font-family:'Pacifico',cursive; font-size:clamp(1.9rem,4vw,3rem); color:var(--ocean); margin-bottom:.8rem; }
+    .sec-sub { color:var(--text-muted); font-size:1.05rem; font-weight:600; max-width:580px; margin:0 auto; }
+    .section-header { text-align:center; margin-bottom:3rem; }
+
+    /* ─── FEATURES ─── */
+    .features { background:white; }
+    .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem; max-width:1050px; margin:0 auto; }
+    .feat-card { text-align:center; padding:2rem 1.5rem; border-radius:var(--radius); background:var(--sand); transition:transform .3s var(--ease); }
+    .feat-card:hover { transform:translateY(-6px); }
+    .feat-icon { font-size:2.8rem; margin-bottom:.8rem; }
+    .feat-card h3 { font-weight:800; font-size:1.05rem; color:var(--ocean); margin-bottom:.4rem; }
+    .feat-card p { color:var(--text-muted); font-size:.88rem; font-weight:600; line-height:1.6; }
+
+    /* ─── PRODUCTS ─── */
+    .products { background:var(--sand); }
+    .filter-row { display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; margin-bottom:3rem; }
+    .ftab {
+      padding:.5rem 1.4rem; border-radius:50px; border:2px solid var(--ocean);
+      background:transparent; color:var(--ocean); font-family:'Nunito',sans-serif;
+      font-weight:800; font-size:.88rem; cursor:pointer; transition:all .2s;
+    }
+    .ftab:hover,.ftab.on { background:var(--ocean); color:white; }
+
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(285px,1fr)); gap:2rem; max-width:1200px; margin:0 auto; }
+
+    .pcard {
+      background:white; border-radius:var(--radius); overflow:hidden;
+      box-shadow:var(--shadow); transition:all .3s var(--ease); position:relative;
+    }
+    .pcard:hover { transform:translateY(-9px); box-shadow:0 22px 55px rgba(0,0,0,.15); }
+
+    .pimg { position:relative; height:250px; overflow:hidden; background:linear-gradient(135deg,#e8f4fd,#d0e8f8); }
+    .pimg img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+    .pcard:hover .pimg img { transform:scale(1.07); }
+    .hat-float {
+      position:absolute; top:8px; left:50%; transform:translateX(-50%);
+      font-size:2.8rem; filter:drop-shadow(2px 3px 6px rgba(0,0,0,.35));
+      z-index:5; animation:hat-bob 2.4s ease-in-out infinite;
+    }
+    @keyframes hat-bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-7px)} }
+    .pbadge {
+      position:absolute; top:12px; right:12px; z-index:6;
+      background:var(--coral); color:white; padding:.2rem .75rem;
+      border-radius:50px; font-size:.72rem; font-weight:900;
+    }
+    .pbadge.sale { background:var(--seafoam); }
+    .pbadge.new  { background:var(--sunshine); color:var(--text); }
+
+    .pinfo { padding:1.4rem; }
+    .pcat { color:var(--ocean); font-size:.72rem; font-weight:900; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:.4rem; }
+    .pname { font-weight:900; font-size:1.1rem; margin-bottom:.4rem; }
+    .pdesc { color:var(--text-muted); font-size:.84rem; font-weight:600; line-height:1.6; margin-bottom:1rem; }
+    .pfooter { display:flex; align-items:center; justify-content:space-between; }
+    .pprice { font-family:'Pacifico',cursive; font-size:1.5rem; color:var(--ocean); }
+    .atc {
+      background:var(--ocean); color:white; border:none; padding:.58rem 1.1rem;
+      border-radius:50px; font-family:'Nunito',sans-serif; font-weight:800; font-size:.88rem;
+      cursor:pointer; display:flex; align-items:center; gap:.35rem; transition:all .2s var(--ease);
+    }
+    .atc:hover { background:var(--coral); transform:scale(1.06); }
+    .atc.added { background:var(--seafoam); animation:wiggle .35s ease; }
+    @keyframes wiggle { 0%,100%{transform:scale(1)} 50%{transform:scale(1.18)} }
+
+    /* Skeleton loader */
+    .skel { background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%); background-size:200%; animation:skel 1.5s infinite; display:flex; align-items:center; justify-content:center; font-size:5rem; }
+    @keyframes skel { 0%{background-position:200%} 100%{background-position:-200%} }
+
+    /* ─── ABOUT ─── */
+    .about-wrap { background:white; }
+    .about-inner { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; max-width:1100px; margin:0 auto; padding:5rem 2rem; }
+    .about-text .sec-title { text-align:left; }
+    .about-text p { color:var(--text-muted); font-size:.98rem; font-weight:600; line-height:1.85; margin-bottom:1rem; }
+    .stats-row { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin-top:1.5rem; }
+    .stat { background:var(--sand); padding:1rem; border-radius:14px; text-align:center; }
+    .stat-n { font-family:'Pacifico',cursive; font-size:1.9rem; color:var(--ocean); }
+    .stat-l { font-size:.78rem; font-weight:700; color:var(--text-muted); }
+    .about-visual {
+      border-radius:var(--radius); overflow:hidden; height:420px;
+      background:linear-gradient(135deg, #1E88E5, #0D47A1);
+      display:flex; align-items:center; justify-content:center; font-size:7rem;
+      box-shadow:var(--shadow); position:relative;
+    }
+    .about-visual::after {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(circle at 30% 70%, rgba(255,255,255,.15), transparent);
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials { background:var(--ocean); color:white; }
+    .testimonials .sec-title { color:var(--sunshine); }
+    .testimonials .sec-sub { color:rgba(255,255,255,.75); }
+    .tgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:1.5rem; max-width:1050px; margin:0 auto; }
+    .tcard {
+      background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2);
+      border-radius:var(--radius); padding:1.5rem; backdrop-filter:blur(8px);
+      transition:transform .3s var(--ease);
+    }
+    .tcard:hover { transform:translateY(-5px); }
+    .tstars { color:var(--sunshine); font-size:1.1rem; margin-bottom:.8rem; }
+    .ttext { font-style:italic; font-size:.93rem; font-weight:600; line-height:1.75; opacity:.92; margin-bottom:1rem; }
+    .tauthor { display:flex; align-items:center; gap:.75rem; }
+    .tavatar { width:46px; height:46px; border-radius:50%; border:2px solid var(--sunshine); overflow:hidden; background:var(--sand); display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex-shrink:0; }
+    .tavatar img { width:100%; height:100%; object-fit:cover; }
+    .tname { font-weight:900; font-size:.9rem; }
+    .tloc { font-size:.78rem; opacity:.7; font-weight:600; }
+
+    /* ─── NEWSLETTER ─── */
+    .newsletter { background:linear-gradient(135deg, var(--coral), var(--sunset)); color:white; text-align:center; padding:4rem 2rem; }
+    .newsletter h2 { font-family:'Pacifico',cursive; font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:.8rem; }
+    .newsletter p { font-size:1rem; font-weight:600; opacity:.92; max-width:480px; margin:0 auto 2rem; }
+    .nl-form { display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; max-width:480px; margin:0 auto; }
+    .nl-input { flex:1; min-width:240px; padding:.9rem 1.4rem; border-radius:50px; border:none; font-family:'Nunito',sans-serif; font-size:1rem; font-weight:600; outline:none; }
+    .nl-btn { background:white; color:var(--coral); padding:.9rem 1.8rem; border-radius:50px; border:none; font-family:'Nunito',sans-serif; font-weight:900; font-size:.95rem; cursor:pointer; transition:all .25s; }
+    .nl-btn:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,.2); }
+
+    /* ─── FOOTER ─── */
+    footer { background:#1a1a2e; color:rgba(255,255,255,.75); padding:3rem 2rem 1.5rem; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:3rem; max-width:1100px; margin:0 auto; padding-bottom:2rem; border-bottom:1px solid rgba(255,255,255,.1); }
+    footer .logo { color:white; font-size:1.6rem; margin-bottom:1rem; display:inline-block; }
+    .footer-grid p { font-size:.88rem; font-weight:600; line-height:1.75; }
+    .footer-addr { font-style:normal; font-size:.85rem; line-height:1.9; margin-top:.8rem; }
+    .footer-col h4 { color:white; font-weight:800; margin-bottom:.9rem; }
+    .footer-col ul { list-style:none; }
+    .footer-col li { margin-bottom:.4rem; }
+    .footer-col a { color:rgba(255,255,255,.55); text-decoration:none; font-size:.88rem; font-weight:600; transition:color .2s; }
+    .footer-col a:hover { color:var(--sunshine); }
+    .footer-bottom { text-align:center; padding-top:1.5rem; font-size:.82rem; opacity:.5; font-weight:600; }
+
+    /* ─── CART DRAWER ─── */
+    .overlay {
+      position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:990;
+      opacity:0; pointer-events:none; transition:opacity .35s; backdrop-filter:blur(4px);
+    }
+    .overlay.on { opacity:1; pointer-events:all; }
+    .drawer {
+      position:fixed; right:0; top:0; height:100%; width:min(420px,100vw);
+      background:white; z-index:995; transform:translateX(105%);
+      transition:transform .4s var(--ease); display:flex; flex-direction:column;
+      box-shadow:-12px 0 40px rgba(0,0,0,.18);
+    }
+    .drawer.on { transform:translateX(0); }
+    .drawer-head {
+      padding:1.4rem 1.5rem; background:var(--ocean); color:white;
+      display:flex; align-items:center; justify-content:space-between; flex-shrink:0;
+    }
+    .drawer-head h3 { font-family:'Pacifico',cursive; font-size:1.45rem; }
+    .close-btn { background:rgba(255,255,255,.2); border:none; color:white; width:36px; height:36px; border-radius:50%; font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+    .close-btn:hover { background:rgba(255,255,255,.35); }
+    .drawer-items { flex:1; overflow-y:auto; padding:1rem; }
+    .empty-cart { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center; color:var(--text-muted); }
+    .empty-cart .ei { font-size:5rem; margin-bottom:1rem; }
+    .empty-cart h4 { font-size:1.1rem; font-weight:800; margin-bottom:.4rem; }
+    .citem { display:flex; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--sand); align-items:center; }
+    .citem-img { width:68px; height:68px; border-radius:12px; overflow:hidden; flex-shrink:0; background:var(--sand); display:flex; align-items:center; justify-content:center; }
+    .citem-img img { width:100%; height:100%; object-fit:cover; }
+    .citem-info { flex:1; }
+    .citem-name { font-weight:800; font-size:.92rem; margin-bottom:.2rem; }
+    .citem-price { color:var(--ocean); font-weight:700; font-size:.88rem; }
+    .qty-row { display:flex; align-items:center; gap:.5rem; margin-top:.5rem; }
+    .qbtn { background:var(--sand); border:none; width:28px; height:28px; border-radius:50%; cursor:pointer; font-weight:800; font-size:1rem; display:flex; align-items:center; justify-content:center; transition:all .2s; }
+    .qbtn:hover { background:var(--ocean); color:white; }
+    .qdisplay { font-weight:800; min-width:22px; text-align:center; font-size:.95rem; }
+    .del-btn { background:none; border:none; color:var(--coral); cursor:pointer; font-size:1.1rem; transition:transform .2s; }
+    .del-btn:hover { transform:scale(1.2); }
+    .drawer-foot { padding:1.4rem; border-top:2px solid var(--sand); background:var(--sand); flex-shrink:0; }
+    .cart-total-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; }
+    .ct-label { font-weight:700; color:var(--text-muted); }
+    .ct-price { font-family:'Pacifico',cursive; font-size:1.55rem; color:var(--ocean); }
+    .checkout-btn {
+      width:100%; background:var(--coral); color:white; border:none; padding:1rem;
+      border-radius:50px; font-family:'Nunito',sans-serif; font-weight:900; font-size:1.05rem;
+      cursor:pointer; transition:all .25s var(--ease); display:flex; align-items:center; justify-content:center; gap:.5rem;
+    }
+    .checkout-btn:hover { background:#ff5252; transform:translateY(-2px); box-shadow:0 6px 20px rgba(255,107,107,.4); }
+
+    /* ─── TOAST ─── */
+    .toast {
+      position:fixed; bottom:2rem; left:50%; transform:translateX(-50%) translateY(120px);
+      background:#1a1a2e; color:white; padding:.75rem 1.5rem; border-radius:50px;
+      font-weight:700; font-size:.92rem; z-index:9999; white-space:nowrap;
+      transition:transform .4s var(--ease); pointer-events:none;
+    }
+    .toast.show { transform:translateX(-50%) translateY(0); }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity .65s ease, transform .65s ease; }
+    .reveal.vis { opacity:1; transform:translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width:768px) {
+      .nav-links { display:none; }
+      .about-inner { grid-template-columns:1fr; }
+      .about-visual { height:220px; font-size:4.5rem; }
+      .footer-grid { grid-template-columns:1fr; gap:1.5rem; }
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:var(--sand); }
+    ::-webkit-scrollbar-thumb { background:var(--ocean); border-radius:3px; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">🐾 Paws <em>& Brims</em></a>
+  <ul class="nav-links">
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="cart-btn" onclick="toggleCart()">
+    🛒 Cart <span class="cart-count" id="cart-count">0</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+
+  <div class="floaters">
+    <span class="floater" style="bottom:155px;left:8%;animation-delay:0s">🐚</span>
+    <span class="floater" style="bottom:160px;left:22%;animation-delay:1.2s">🌊</span>
+    <span class="floater" style="bottom:150px;right:12%;animation-delay:.6s">⛵</span>
+    <span class="floater" style="bottom:158px;right:28%;animation-delay:2s">🦀</span>
+    <span class="floater" style="bottom:148px;left:42%;animation-delay:1.7s">🐠</span>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">🌟 Wexford's #1 Dog Hat Shop</div>
+    <h1>Sun, Sand &<br><span class="gold">Snazzy Hats</span></h1>
+    <p>Keeping Wexford's most stylish pups shaded & fabulous all summer long 🐾☀️</p>
+    <div class="cta-row">
+      <a href="#products" class="btn-primary">Shop Now 🎩</a>
+      <a href="#about" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+
+  <div class="waves">
+    <svg class="wave-svg w1" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#1565C0" fill-opacity=".85" d="M0,50 C240,100 480,0 720,50 C960,100 1200,0 1440,50 L1440,100 L0,100Z"/>
+      <path fill="#1565C0" fill-opacity=".85" d="M1440,50 C1200,100 960,0 720,50 C480,100 240,0 0,50 L0,100 L1440,100Z"/>
+    </svg>
+    <svg class="wave-svg w2" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#1E88E5" fill-opacity=".7" d="M0,50 C240,100 480,0 720,50 C960,100 1200,0 1440,50 L1440,100 L0,100Z"/>
+      <path fill="#1E88E5" fill-opacity=".7" d="M1440,50 C1200,100 960,0 720,50 C480,100 240,0 0,50 L0,100 L1440,100Z"/>
+    </svg>
+    <svg class="wave-svg w3" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#42A5F5" fill-opacity=".5" d="M0,50 C240,100 480,0 720,50 C960,100 1200,0 1440,50 L1440,100 L0,100Z"/>
+      <path fill="#42A5F5" fill-opacity=".5" d="M1440,50 C1200,100 960,0 720,50 C480,100 240,0 0,50 L0,100 L1440,100Z"/>
+    </svg>
+  </div>
+  <div class="sand-strip"></div>
+</div>
+
+<!-- WHY US -->
+<section class="section features">
+  <div class="section-header">
+    <div class="sec-tag">Why Choose Us</div>
+    <h2 class="sec-title">Every Pup Deserves the Best</h2>
+    <p class="sec-sub">Handcrafted with love on the Wexford coast, designed for comfort and maximum tail wags</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card reveal">
+      <div class="feat-icon">🌞</div>
+      <h3>UPF 50+ Protection</h3>
+      <p>Clinically-rated sun protection keeps sensitive snouts and floppy ears safe all day</p>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:.1s">
+      <div class="feat-icon">🐾</div>
+      <h3>Paw-fect Fit</h3>
+      <p>Adjustable chin straps for every breed — tiny Chihuahuas to giant Saint Bernards</p>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:.2s">
+      <div class="feat-icon">🌊</div>
+      <h3>Beach Proof</h3>
+      <p>Water-resistant fabrics that survive even the most enthusiastic ocean zoom session</p>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:.3s">
+      <div class="feat-icon">☘️</div>
+      <h3>Made in Wexford</h3>
+      <p>Proudly designed in Wexford Town by dog lovers, for dog lovers. And their dogs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section products" id="products">
+  <div class="section-header">
+    <div class="sec-tag">Summer Collection</div>
+    <h2 class="sec-title">This Season's Hot Hats 🎩</h2>
+    <p class="sec-sub">Find the perfect lid for your furry fashionista — all sizes, all vibes</p>
+  </div>
+  <div class="filter-row" id="filter-row">
+    <button class="ftab on" data-f="all">All Hats</button>
+    <button class="ftab" data-f="Classic">Classic</button>
+    <button class="ftab" data-f="Casual">Casual</button>
+    <button class="ftab" data-f="Nautical">Nautical</button>
+    <button class="ftab" data-f="Tropical">Tropical</button>
+    <button class="ftab" data-f="Irish">Irish</button>
+    <button class="ftab" data-f="Glamour">Glamour</button>
+  </div>
+  <div class="grid" id="products-grid"></div>
+</section>
+
+<!-- ABOUT -->
+<div class="about-wrap" id="about">
+  <div class="about-inner">
+    <div class="about-text reveal">
+      <div class="sec-tag">Our Story</div>
+      <h2 class="sec-title">Born on the Beaches of Wexford</h2>
+      <p>It all started on a blazing afternoon at Curracloe Beach. Our founder Siobhán watched her golden retriever Biscuit squinting in the afternoon sun — and thought: surely this stylish boy deserves a hat.</p>
+      <p>What began as a handmade straw boater for one very grumpy-but-adorable dog has grown into Wexford's most beloved dog accessory boutique. Every hat is designed with our beloved Irish coastal lifestyle in mind.</p>
+      <p>We donate <strong>5% of every sale</strong> to Wexford SPCA. Because every dog deserves to look — and feel — like a star. ☘️</p>
+      <div class="stats-row">
+        <div class="stat"><div class="stat-n">2,400+</div><div class="stat-l">Happy Pups</div></div>
+        <div class="stat"><div class="stat-n">8</div><div class="stat-l">Hat Styles</div></div>
+        <div class="stat"><div class="stat-n">5%</div><div class="stat-l">To SPCA</div></div>
+        <div class="stat"><div class="stat-n">4.9★</div><div class="stat-l">Rating</div></div>
+      </div>
+    </div>
+    <div class="about-visual reveal" style="transition-delay:.15s">🏖️</div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials" id="testimonials">
+  <div class="section-header">
+    <div class="sec-tag">Woof Reviews</div>
+    <h2 class="sec-title">What the Pups Are Saying</h2>
+    <p class="sec-sub">Don't take our word for it — trust the tail wags</p>
+  </div>
+  <div class="tgrid" id="tgrid"></div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h2>🐾 Join the Pack</h2>
+  <p>First access to new hat drops, summer deals & adorable beach dog content straight from Wexford!</p>
+  <form class="nl-form" onsubmit="onNewsletter(event)">
+    <input class="nl-input" type="email" placeholder="your@email.com" required>
+    <button class="nl-btn" type="submit">Subscribe 🌟</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="logo">🐾 Paws & Brims</a>
+      <p>Wexford's most stylish dog hat boutique. Making tails wag and snouts shaded since 2021.</p>
+      <address class="footer-addr">
+        📍 12 Strand Road, Wexford Town<br>
+        Co. Wexford, Y35 AB12<br>
+        📞 +353 53 912 3456<br>
+        ✉️ woof@pawsandbrims.ie
+      </address>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#products">Shop Hats</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Dog Care Tips</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Care</h4>
+      <ul>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns Policy</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Track My Order</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer-bottom">© 2025 Paws & Brims | Made with 🐾 in Wexford, Ireland | All pups modelled their own hats (mostly) willingly</p>
+</footer>
+
+<!-- CART OVERLAY + DRAWER -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>🛒 Your Cart</h3>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="drawer-items" id="drawer-items"></div>
+  <div class="drawer-foot">
+    <div class="cart-total-row">
+      <span class="ct-label">Total</span>
+      <span class="ct-price" id="ct-price">€0.00</span>
+    </div>
+    <button class="checkout-btn" onclick="onCheckout()">Proceed to Checkout 🎉</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════
+const PRODUCTS = [
+  { id:1, name:"The Classic Straw Boater",    price:24.99, breed:"retriever-golden",  hat:"🎩", cat:"Classic",  badge:"Bestseller", btype:"",     desc:"A timeless straw boater for the distinguished dog about town. Perfect for promenades along Wexford Quay." },
+  { id:2, name:"Surfer's Bucket Hat",          price:19.99, breed:"labrador",          hat:"🪣", cat:"Casual",   badge:"New",        btype:"new",  desc:"Ride the waves in style! Casual vibes for Rosslare beach days. Towelled inner for damp ears." },
+  { id:3, name:"Captain's Navy Cap",           price:22.99, breed:"husky",             hat:"🧢", cat:"Nautical", badge:null,         btype:"",     desc:"For the sea dog who was born to sail. Inspired by the fishing boats of Kilmore Quay." },
+  { id:4, name:"Flower Crown Festival Hat",    price:17.99, breed:"corgi-cardigan",    hat:"💐", cat:"Glamour",  badge:"Sale",       btype:"sale", desc:"Festival season approved! Bring garden-party energy to the beach. Hand-tied blooms." },
+  { id:5, name:"The Irish Sun Visor",          price:14.99, breed:"beagle",            hat:"🟢", cat:"Irish",    badge:null,         btype:"",     desc:"Proudly Irish in emerald green. For the patriotic pup who loves chasing waves at Curracloe." },
+  { id:6, name:"Tropical Parrot Hat",          price:29.99, breed:"shiba",             hat:"🌺", cat:"Tropical", badge:"Premium",    btype:"",     desc:"Bring the tropics to Wexford! Hand-decorated with silk tropical flowers. Very extra. Very good." },
+  { id:7, name:"Beach Diva Wide Brim",         price:26.99, breed:"dalmatian",         hat:"👒", cat:"Glamour",  badge:null,         btype:"",     desc:"Maximum shade, maximum glamour. For the pup who knows they're the main character at the beach." },
+  { id:8, name:"The Wexford Wanderer",         price:21.99, breed:"setter-irish",      hat:"🪙", cat:"Irish",    badge:"Local Fave", btype:"",     desc:"A classic flat cap with an Irish twist. Named after our beloved wandering beach dogs of Wexford." },
+];
+
+const TESTIMONIALS = [
+  { text:"My golden Biscuit refused to go to the beach without his straw boater. Actually sat at the door until we found it. 10/10 would recommend.", name:"Siobhán & Biscuit", loc:"Curracloe Beach, Wexford", emoji:"🐕" },
+  { text:"The bucket hat survived three waves, one sandcastle collapse, and a full seagull attack. Truly built different. Domino is obsessed.", name:"Pádraig & Domino", loc:"Rosslare Strand", emoji:"🐩" },
+  { text:"Ordered Wednesday, arrived Friday. Fergus wore the Captain's cap to the harbour and got compliments from actual fishermen. He's insufferable now.", name:"Mary & Fergus", loc:"Kilmore Quay, Wexford", emoji:"🐶" },
+  { text:"People stopped their CARS to photograph my corgi in the flower crown hat. She was insufferable about it. Fair play honestly.", name:"Aoife & Princess", loc:"Wexford Town", emoji:"🦮" },
+  { text:"As a small business in Wexford I love supporting local. These hats are QUALITY and my dachshund Bruno looks like an actual movie star.", name:"Ciarán & Bruno", loc:"Enniscorthy, Co. Wexford", emoji:"🐾" },
+  { text:"Got the Irish Sun Visor and I'm convinced it's given my sheepdog Shamrock a full personality transplant. She's now insufferably confident.", name:"Brigid & Shamrock", loc:"New Ross, Wexford", emoji:"🐕‍🦺" },
+];
+
+// ═══════════════════════════════════════════════
+// DOG IMAGES (Dog CEO API)
+// ═══════════════════════════════════════════════
+const dogImgs = {};
+
+async function fetchDogImages() {
+  await Promise.all(PRODUCTS.map(async p => {
+    try {
+      const r = await fetch(`https://dog.ceo/api/breed/${p.breed}/images/random`);
+      const d = await r.json();
+      if (d.status === 'success') dogImgs[p.id] = d.message;
+    } catch {}
+  }));
+  renderProducts('all');
+}
+
+// ═══════════════════════════════════════════════
+// CART
+// ═══════════════════════════════════════════════
+let cart = JSON.parse(localStorage.getItem('pb_cart') || '[]');
+
+const saveCart = () => localStorage.setItem('pb_cart', JSON.stringify(cart));
+const cartCount = () => cart.reduce((s,i) => s+i.qty, 0);
+const cartTotal = () => cart.reduce((s,i) => s+i.price*i.qty, 0);
+
+function updateCartUI() {
+  const el = document.getElementById('cart-count');
+  el.textContent = cartCount();
+  el.classList.add('pop');
+  setTimeout(() => el.classList.remove('pop'), 300);
+  document.getElementById('ct-price').textContent = `€${cartTotal().toFixed(2)}`;
+  renderCartItems();
+}
+
+function addToCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  const ex = cart.find(x => x.id === id);
+  if (ex) ex.qty++; else cart.push({ id:p.id, name:p.name, price:p.price, hat:p.hat, img:dogImgs[id]||null, qty:1 });
+  saveCart(); updateCartUI();
+  toast(`${p.name} added to cart! 🛒`);
+  const btn = document.getElementById(`atc-${id}`);
+  if (btn) {
+    btn.textContent = '✓ Added!'; btn.classList.add('added');
+    setTimeout(() => { btn.innerHTML = `🛒 Add to Cart`; btn.classList.remove('added'); }, 1600);
+  }
+}
+
+function updateQty(id, d) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+  item.qty += d;
+  if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+  saveCart(); updateCartUI();
+}
+
+function removeItem(id) { cart = cart.filter(x => x.id !== id); saveCart(); updateCartUI(); }
+
+function renderCartItems() {
+  const el = document.getElementById('drawer-items');
+  if (!cart.length) {
+    el.innerHTML = `<div class="empty-cart"><div class="ei">🐾</div><h4>Your cart is empty!</h4><p>Your pup is waiting for a hat! 🎩</p></div>`;
+    return;
+  }
+  el.innerHTML = cart.map(i => `
+    <div class="citem">
+      <div class="citem-img">${i.img ? `<img src="${i.img}" alt="${i.name}" loading="lazy">` : `<span style="font-size:2rem">${i.hat}</span>`}</div>
+      <div class="citem-info">
+        <div class="citem-name">${i.name}</div>
+        <div class="citem-price">€${(i.price*i.qty).toFixed(2)}</div>
+        <div class="qty-row">
+          <button class="qbtn" onclick="updateQty(${i.id},-1)">−</button>
+          <span class="qdisplay">${i.qty}</span>
+          <button class="qbtn" onclick="updateQty(${i.id},1)">+</button>
+        </div>
+      </div>
+      <button class="del-btn" onclick="removeItem(${i.id})">🗑️</button>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════
+// CART DRAWER
+// ═══════════════════════════════════════════════
+function toggleCart() {
+  document.getElementById('drawer').classList.toggle('on');
+  document.getElementById('overlay').classList.toggle('on');
+  document.body.style.overflow = document.getElementById('drawer').classList.contains('on') ? 'hidden' : '';
+}
+
+function onCheckout() {
+  if (!cart.length) { toast('Add some hats first! 🎩'); return; }
+  toast('🎉 Order placed! Your pup is going to look AMAZING!');
+  cart = []; saveCart(); updateCartUI(); toggleCart();
+}
+
+// ═══════════════════════════════════════════════
+// RENDER PRODUCTS
+// ═══════════════════════════════════════════════
+function renderProducts(filter) {
+  const items = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === filter);
+  document.getElementById('products-grid').innerHTML = items.map(p => {
+    const img = dogImgs[p.id];
+    return `
+      <div class="pcard reveal">
+        <div class="pimg">
+          ${img
+            ? `<img src="${img}" alt="${p.name}" loading="lazy">`
+            : `<div class="skel" style="width:100%;height:100%">${p.hat}</div>`
+          }
+          <div class="hat-float">${p.hat}</div>
+          ${p.badge ? `<div class="pbadge ${p.btype}">${p.badge}</div>` : ''}
+        </div>
+        <div class="pinfo">
+          <div class="pcat">${p.cat}</div>
+          <div class="pname">${p.name}</div>
+          <div class="pdesc">${p.desc}</div>
+          <div class="pfooter">
+            <div class="pprice">€${p.price.toFixed(2)}</div>
+            <button class="atc" id="atc-${p.id}" onclick="addToCart(${p.id})">🛒 Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  // Re-observe new cards
+  setTimeout(() => document.querySelectorAll('.reveal:not(.vis)').forEach(el => obs.observe(el)), 30);
+}
+
+// ═══════════════════════════════════════════════
+// RENDER TESTIMONIALS
+// ═══════════════════════════════════════════════
+function renderTestimonials() {
+  document.getElementById('tgrid').innerHTML = TESTIMONIALS.map(t => `
+    <div class="tcard reveal">
+      <div class="tstars">⭐⭐⭐⭐⭐</div>
+      <p class="ttext">"${t.text}"</p>
+      <div class="tauthor">
+        <div class="tavatar">${t.emoji}</div>
+        <div>
+          <div class="tname">${t.name}</div>
+          <div class="tloc">📍 ${t.loc}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  document.querySelectorAll('.reveal:not(.vis)').forEach(el => obs.observe(el));
+}
+
+// ═══════════════════════════════════════════════
+// FILTER TABS
+// ═══════════════════════════════════════════════
+document.getElementById('filter-row').addEventListener('click', e => {
+  const btn = e.target.closest('.ftab');
+  if (!btn) return;
+  document.querySelectorAll('.ftab').forEach(t => t.classList.remove('on'));
+  btn.classList.add('on');
+  renderProducts(btn.dataset.f);
+});
+
+// ═══════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+// ═══════════════════════════════════════════════
+// NEWSLETTER
+// ═══════════════════════════════════════════════
+function onNewsletter(e) { e.preventDefault(); toast('🐾 Welcome to the pack! Check your inbox!'); e.target.reset(); }
+
+// ═══════════════════════════════════════════════
+// SCROLL REVEAL
+// ═══════════════════════════════════════════════
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+renderProducts('all');   // show skeletons immediately
+renderTestimonials();
+updateCartUI();
+fetchDogImages();        // then load real dog photos async
+</script>
+</body>
+</html>
